@@ -44,9 +44,9 @@ _Local copy:_ `Reference Notebooks/aether-calibrated-lgbm-solution.ipynb`
 
 | Artifact | Location | Public Kaggle URL |
 |----------|----------|-------------------|
-| **EDA** | `notebooks/eda/01_initial_eda.ipynb` | _Private / not published_ |
-| **Boosting #1 (LightGBM)** | `notebooks/models/03_model_boosting.ipynb` | _Private / not published_ |
-| **Boosting #2 (XGBoost)** | `notebooks/models/04_model_boosting_xgboost.ipynb` | _Private / not published_ |
+| **EDA** | `notebooks/eda/01_initial_eda.ipynb` | _Public_|
+| **Boosting #1 (LightGBM)** | `notebooks/models/03_model_boosting.ipynb` | _Public_ |
+| **Boosting #2 (XGBoost)** | `notebooks/models/04_model_boosting_xgboost.ipynb` | _Public_ |
 | **Prior bagging baseline** | `notebooks/models/02_model_bagging.ipynb` | _optional reference_ |
 | **Other** | `Reference Notebooks/aether-calibrated-lgbm-solution.ipynb` | https://www.kaggle.com/code/belbino/aether-calibrated-lgbm-solution |
 
