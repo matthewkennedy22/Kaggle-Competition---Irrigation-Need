@@ -10,6 +10,10 @@ seaborn>=0.13.0
 # Boosting
 xgboost>=2.0.0
 lightgbm>=4.0.0
+catboost>=1.2.0
+
+# Assignment 4 tuning
+optuna>=3.0.0
 
 # Optional utilities
 pyarrow>=14.0.0

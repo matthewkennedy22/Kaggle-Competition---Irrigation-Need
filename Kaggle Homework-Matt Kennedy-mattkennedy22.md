@@ -56,6 +56,7 @@ _Local copy:_ `Reference Notebooks/aether-calibrated-lgbm-solution.ipynb`
 | **EDA** | `notebooks/eda/01_initial_eda.ipynb` | [Open EDA notebook](https://github.com/matthewkennedy22/Kaggle-Competition---Irrigation-Need/blob/main/notebooks/eda/01_initial_eda.ipynb) |
 | **Boosting #1 (LightGBM)** | `notebooks/models/03_model_boosting.ipynb` | [Open LightGBM notebook](https://github.com/matthewkennedy22/Kaggle-Competition---Irrigation-Need/blob/main/notebooks/models/03_model_boosting.ipynb) |
 | **Boosting #2 (XGBoost)** | `notebooks/models/04_model_boosting_xgboost.ipynb` | [Open XGBoost notebook](https://github.com/matthewkennedy22/Kaggle-Competition---Irrigation-Need/blob/main/notebooks/models/04_model_boosting_xgboost.ipynb) |
+| **Assignment 4 (Optuna + ensemble)** | `notebooks/models/05_assignment4_optuna_ensemble.ipynb` | [Open Assignment 4 notebook](https://github.com/matthewkennedy22/Kaggle-Competition---Irrigation-Need/blob/main/notebooks/models/05_assignment4_optuna_ensemble.ipynb) |
 | **Prior bagging (reference)** | `notebooks/models/02_model_bagging.ipynb` | [Open bagging notebook](https://github.com/matthewkennedy22/Kaggle-Competition---Irrigation-Need/blob/main/notebooks/models/02_model_bagging.ipynb) |
 
 | Artifact | Notes |
@@ -167,6 +168,78 @@ Validation: **`balanced_accuracy`**. Competition LB shown below is the **public 
 - [x] Add direct GitHub links to notebooks in Section 3 (`blob/main`).
 - [x] Final proofread complete.
 - [ ] Export to PDF/HTML and submit deliverable.
+
+---
+
+## 9. Homework 4 — feature engineering, model search, and ensembling
+
+### 9.1 Notebook
+
+Primary notebook: [`notebooks/models/05_assignment4_optuna_ensemble.ipynb`](https://github.com/matthewkennedy22/Kaggle-Competition---Irrigation-Need/blob/main/notebooks/models/05_assignment4_optuna_ensemble.ipynb)
+
+### 9.2 Approach
+
+For Homework 4, I expanded the workflow beyond the two boosting notebooks by adding a notebook that combines:
+
+- **Feature engineering:** moisture/temperature/wind interactions, rainfall/sunlight ratios, irrigation-per-area, log transforms, pH distance from neutral, and target-free group summaries.
+- **Broad model screening:** class-style explicit cross-validation across multiple model families on a stratified sample.
+- **Focused model comparison:** explicit cross-validation for LightGBM, CatBoost, XGBoost, HistGradientBoosting, and Extra Trees using `balanced_accuracy`.
+- **Optuna tuning:** LightGBM hyperparameters are tuned with Optuna, matching the class emphasis on smarter search strategies.
+- **Feature usefulness:** LightGBM feature importance is used as a first-pass way to identify which raw/engineered features matter.
+- **Ensembling:** out-of-fold probabilities from LightGBM, CatBoost, and XGBoost are combined with equal averaging, Optuna-weighted averaging, and class-probability multipliers.
+
+This is intentionally stacking-ready: each model produces out-of-fold probabilities that could become level-1 features for a meta-model.
+
+### 9.3 Results table
+
+The notebook was run in `QUICK_MODE=True`, using a stratified sample of 160,000 rows for model screening, Optuna tuning, and out-of-fold ensemble evaluation. This keeps runtime manageable while still preserving the target distribution.
+
+| Approach | CV balanced accuracy | Public LB | Notes |
+|----------|----------------------|-----------|-------|
+| Homework 3 tuned LightGBM baseline | 0.96739 | 0.96732 | Previous best reference |
+| Best screened model — LightGBM_FE | 0.96380 ± 0.00074 | _optional_ | Best model in class-style screen (`screen_results`) |
+| OOF LightGBM with engineered features | 0.96305 | _optional_ | Best individual model in focused OOF comparison |
+| Optuna LightGBM + engineered features | 0.96379 | **0.96628** | `submission_assignment4_lgbm_fe_optuna.csv` |
+| CatBoost native categorical model | 0.96067 | _optional_ | Useful diversity model for ensemble |
+| XGBoost engineered-features model | 0.96052 | _optional_ | Similar to CatBoost but slightly lower OOF CV |
+| Weighted ensemble (LGBM + CatBoost + XGB) | 0.96314 | **0.96449** | `submission_assignment4_weighted_ensemble.csv` |
+| Weighted ensemble + class multipliers | **0.96451** | **0.96718** | `submission_assignment4_weighted_ensemble_class_adjusted.csv` |
+
+### 9.4 What I tried and what worked
+
+- **Feature engineering:** I expanded from 19 original features to 37 model features. New features included moisture/temperature/wind interactions, rainfall-per-sunlight, irrigation-per-area, water-input totals, log transforms, pH distance from neutral, and target-free group summaries.
+- **Model screening:** LightGBM remained the strongest model family on the engineered features (`0.96380` CV in the screening step). XGBoost and HistGradientBoosting were close but lower; Extra Trees was much weaker.
+- **Focused model comparison:** LightGBM again led (`0.96305` OOF balanced accuracy), followed by CatBoost (`0.96067`) and XGBoost (`0.96052`). CatBoost was still useful because it handles categoricals natively and may add diversity to an ensemble.
+- **Optuna tuning:** Optuna found a LightGBM configuration with `0.96379` CV balanced accuracy using `n_estimators=516`, `learning_rate=0.03313`, `num_leaves=88`, `min_child_samples=39`, `subsample=0.7291`, `colsample_bytree=0.7557`, and `reg_lambda=0.7846`.
+- **Feature usefulness:** The strongest features by LightGBM importance were mostly intuitive raw variables: `Temperature_C`, `Soil_Moisture`, `Wind_Speed_kmh`, `Rainfall_mm`, and `Previous_Irrigation_mm`. Several engineered features also ranked highly, especially `moisture_deficit`, `moisture_x_temp`, `moisture_x_wind`, `rainfall_per_sunlight`, `humidity_temp_ratio`, and `water_input_total`.
+- **Ensembling:** Equal averaging did not beat LightGBM (`0.96226` CV), but Optuna-weighted averaging improved to `0.96314`. Adding class-probability multipliers improved further to `0.96451` CV and scored **0.96718** on the public leaderboard, which was close to but slightly below the Homework 3 tuned LightGBM score (**0.96732**). This suggests that tuning class probabilities helped balanced accuracy, especially for the rare **High** class, but the final public LB gain was not enough to overtake the prior best.
+
+### 9.5 What did not work as well
+
+- The engineered-feature LightGBM results were below the Homework 3 tuned LightGBM CV baseline, so the new features were informative but did not immediately improve the strongest prior model.
+- Extra Trees remained much weaker (`0.93223` OOF balanced accuracy), so I would not rely on it as a final competition model.
+- Equal-weight averaging was too simple; it diluted the stronger LightGBM signal by giving too much weight to weaker models.
+
+### 9.6 What I would continue using
+
+- I would continue using LightGBM as the main model family.
+- I would keep CatBoost as an ensemble candidate because it handles categorical features differently.
+- I would keep Optuna for tuning model hyperparameters and ensemble weights.
+- I would keep class-probability adjustment as a balanced-accuracy tuning technique, but verify it on leaderboard and/or repeated folds before relying on it.
+
+### 9.7 Homework 4 checklist
+
+- [x] Create notebook with class-style multi-model screening.
+- [x] Add straightforward feature engineering.
+- [x] Add Optuna tuning workflow.
+- [x] Add CatBoost + LightGBM + XGBoost ensemble workflow.
+- [x] Add feature importance / feature usefulness section.
+- [x] Run the notebook in `QUICK_MODE=True`.
+- [x] Generate Assignment 4 submission CSVs.
+- [x] Upload Assignment 4 submission CSVs to Kaggle.
+- [x] Fill results table with CV scores.
+- [x] Fill results table with leaderboard scores after Kaggle upload.
+- [ ] Commit and push final Assignment 4 notebook/results.
 
 ---
 
