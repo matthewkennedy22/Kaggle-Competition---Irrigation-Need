@@ -3,7 +3,13 @@
 **Course / term:** _(optional)_  
 **Competition:** [Playground Series S6E4 — Predicting Irrigation Need](https://www.kaggle.com/competitions/playground-series-s6e4)  
 **Solo competition:** Yes (per assignment)  
-**Kaggle profile:** https://www.kaggle.com/mattkennedy22
+**Kaggle profile:** https://www.kaggle.com/mattkennedy22  
+
+**GitHub repository (public):** https://github.com/matthewkennedy22/Kaggle-Competition---Irrigation-Need  
+
+**This homework document on GitHub:** [Kaggle Homework-Matt Kennedy-mattkennedy22.md](https://github.com/matthewkennedy22/Kaggle-Competition---Irrigation-Need/blob/main/Kaggle%20Homework-Matt%20Kennedy-mattkennedy22.md)
+
+_All notebooks below link to the **`main`** branch on GitHub (rendered notebook view in the browser)._
 
 ---
 
@@ -11,7 +17,7 @@
 
 - [x] Registered for the competition and accepted the rules.
 - **Competition URL:** https://www.kaggle.com/competitions/playground-series-s6e4
-- **GitHub repo URL:** _ADD BEFORE SUBMISSION_
+- **GitHub repo URL:** https://github.com/matthewkennedy22/Kaggle-Competition---Irrigation-Need
 
 ---
 
@@ -42,13 +48,18 @@ _Local copy:_ `Reference Notebooks/aether-calibrated-lgbm-solution.ipynb`
 
 ## 3. My notebooks and artifacts
 
-| Artifact | Location | Public Kaggle URL |
-|----------|----------|-------------------|
-| **EDA** | `notebooks/eda/01_initial_eda.ipynb` | _Private / not published_ |
-| **Boosting #1 (LightGBM)** | `notebooks/models/03_model_boosting.ipynb` | _Private / not published_ |
-| **Boosting #2 (XGBoost)** | `notebooks/models/04_model_boosting_xgboost.ipynb` | _Private / not published_ |
-| **Prior bagging baseline** | `notebooks/models/02_model_bagging.ipynb` | _optional reference_ |
-| **Other** | `Reference Notebooks/aether-calibrated-lgbm-solution.ipynb` | https://www.kaggle.com/code/belbino/aether-calibrated-lgbm-solution |
+### Direct links (GitHub — `main` branch)
+
+| Artifact | Path in repo | View on GitHub |
+|----------|--------------|----------------|
+| **EDA** | `notebooks/eda/01_initial_eda.ipynb` | [Open EDA notebook](https://github.com/matthewkennedy22/Kaggle-Competition---Irrigation-Need/blob/main/notebooks/eda/01_initial_eda.ipynb) |
+| **Boosting #1 (LightGBM)** | `notebooks/models/03_model_boosting.ipynb` | [Open LightGBM notebook](https://github.com/matthewkennedy22/Kaggle-Competition---Irrigation-Need/blob/main/notebooks/models/03_model_boosting.ipynb) |
+| **Boosting #2 (XGBoost)** | `notebooks/models/04_model_boosting_xgboost.ipynb` | [Open XGBoost notebook](https://github.com/matthewkennedy22/Kaggle-Competition---Irrigation-Need/blob/main/notebooks/models/04_model_boosting_xgboost.ipynb) |
+| **Prior bagging (reference)** | `notebooks/models/02_model_bagging.ipynb` | [Open bagging notebook](https://github.com/matthewkennedy22/Kaggle-Competition---Irrigation-Need/blob/main/notebooks/models/02_model_bagging.ipynb) |
+
+| Artifact | Notes |
+|----------|--------|
+| **Other reference (external)** | Upvoted kernel used for ideas (not my notebook): [Aether calibrated LGBM](https://www.kaggle.com/code/belbino/aether-calibrated-lgbm-solution). Local copy: `Reference Notebooks/aether-calibrated-lgbm-solution.ipynb`. |
 
 ---
 
@@ -151,8 +162,8 @@ Validation: **`balanced_accuracy`**. Competition LB shown below is the **public 
 - [x] Run XGBoost manual hyperparameter comparison (3+ sets) and record results.
 - [x] Upload XGBoost submission(s) and record leaderboard score(s).
 - [x] Public leaderboard scores for LightGBM recorded in this report.
-- [ ] Add final GitHub repository URL in Section 1.
-- [x] Add public Kaggle notebook URLs (if publishing) in Section 3 (_not published; marked private_).
+- [x] Add final GitHub repository URL in Section 1.
+- [x] Add direct GitHub links to notebooks in Section 3 (`blob/main`).
 - [x] Final proofread complete.
 - [ ] Export to PDF/HTML and submit deliverable.
 
@@ -160,6 +171,7 @@ Validation: **`balanced_accuracy`**. Competition LB shown below is the **public 
 
 ## Appendix — links
 
+- **This repo (GitHub):** https://github.com/matthewkennedy22/Kaggle-Competition---Irrigation-Need  
 - **Data:** https://www.kaggle.com/competitions/playground-series-s6e4/data  
 - **Leaderboard:** https://www.kaggle.com/competitions/playground-series-s6e4/leaderboard  
 - **Code:** https://www.kaggle.com/competitions/playground-series-s6e4/code  
